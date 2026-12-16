@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Baby ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Myanmar', 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.6s ease;
+    }
+
+    /* Screen 1: Sky Blue Background */
+    #screen-heart {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-pink-text {
+      color: #ff4d8d;
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 45px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.85);
+      z-index: 2;
+      line-height: 1.6;
+    }
+
+    /* Floating Heart Button */
+    .heart-wrapper {
+      position: relative;
+      cursor: pointer;
+      animation: floatHeart 2.8s ease-in-out infinite;
+      transition: transform 0.2s ease;
+      z-index: 2;
+      user-select: none;
+    }
+
+    .heart-wrapper:hover {
+      transform: scale(1.08);
+    }
+
+    .heart-wrapper:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes floatHeart {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-18px);
+      }
+    }
+
+    .heart-svg {
+      width: 230px;
+      height: 215px;
+      filter: drop-shadow(0 15px 25px rgba(255, 77, 141, 0.45));
+    }
+
+    .heart-label {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      width: 140px;
+      line-height: 1.4;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Password Modal / Box */
+    #password-box {
+      display: none;
+      margin-top: 30px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 25px 30px;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
+      max-width: 340px;
+      z-index: 3;
+      animation: popIn 0.35s ease forwards;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    #password-input {
+      width: 100%;
+      padding: 12px 18px;
+      border: 2px solid #ffb3c6;
+      border-radius: 14px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      color: #333;
+      transition: border-color 0.3s;
+    }
+
+    #password-input:focus {
+      border-color: #ff4d8d;
+    }
+
+    .pink-btn {
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 117, 140, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    .pink-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(255, 117, 140, 0.55);
+    }
+
+    #error-msg {
+      color: #e63946;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    /* Screen 2: Pink Background */
+    #screen-main {
+      display: none;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+      padding: 40px 20px 60px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tab-container {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .tab-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #ff8fab;
+      color: #d6336c;
+      padding: 16px 32px;
+      border-radius: 20px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(214, 51, 108, 0.15);
+      transition: all 0.25s ease;
+    }
+
+    .tab-box:hover, .tab-box.active {
+      background: #ff4d8d;
+      color: #ffffff;
+      border-color: #ff4d8d;
+      transform: translateY(-3px);
+    }
+
+    /* Content Sections */
+    .content-card {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      padding: 35px 28px;
+      box-shadow: 0 15px 40px rgba(214, 51, 108, 0.18);
+      animation: popIn 0.4s ease forwards;
+    }
+
+    .content-card.active {
+      display: block;
+    }
+
+    /* Letter Styling */
+    .love-letter {
+      color: #4a2c38;
+      font-size: clamp(1.05rem, 2.5vw, 1.22rem);
+      line-height: 2.1;
+      text-align: center;
+      white-space: pre-line;
+      padding: 10px;
+    }
+
+    .signature {
+      margin-top: 22px;
+      font-weight: 700;
+      color: #ff4d8d;
+      font-size: 1.25rem;
+    }
+
+    /* Photo Grid: 3 per row with Pink Frames */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 650px) {
+      .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .photo-frame {
+      border: 4px solid #ff758f;
+      border-radius: 16px;
+      padding: 4px;
+      background: #fff0f3;
+      box-shadow: 0 6px 15px rgba(255, 117, 143, 0.25);
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-frame:hover {
+      transform: scale(1.04);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Sky Blue Confession Text at the bottom of photos */
+    .bottom-skyblue-text {
+      text-align: center;
+      color: #0096c7;
+      background: #e0f7fa;
+      border: 2px solid #90e0ef;
+      padding: 16px 24px;
+      border-radius: 18px;
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 700;
+      margin-top: 15px;
+      box-shadow: 0 6px 18px rgba(0, 150, 199, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen 1: Floating Heart & Password -->
+  <div id="screen-heart">
+    <div class="top-pink-text">
+      ကောင်မလေးမင်းပျော်ရွှင်ရင် ကိုယ်ကျေနပ်ပါပြီ
+    </div>
+
+    <div class="heart-wrapper" onclick="showPasswordBox()">
+      <svg class="heart-svg" viewBox="0 0 24 24" fill="#ff4d8d">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <div class="heart-label">baby ဒီကိုနှိပ်ပါ</div>
+    </div>
+
+    <div id="password-box">
+      <input type="password" id="password-input" placeholder="Password ရိုက်ထည့်ပါ..." onkeypress="handleKeyPress(event)">
+      <div id="error-msg">Password မှားနေပါတယ် baby လေး ❤️</div>
+      <button class="pink-btn" onclick="checkPassword()">baby လေးဆက်သွား</button>
+    </div>
+  </div>
+
+  <!-- Screen 2: Pink Background with 2 Tabs -->
+  <div id="screen-main">
+    <div class="tab-container">
+      <div class="tab-box" id="tab-letter" onclick="openTab('letter')">စာဖက်မည်</div>
+      <div class="tab-box" id="tab-photos" onclick="openTab('photos')">ဓာတ်ပုံကြည့်မည်</div>
+    </div>
+
+    <!-- Tab 1: Letter Content -->
+    <div class="content-card" id="card-letter">
+      <div class="love-letter">
+        “ကောင်မလေးရေမတွေ့ဖူးပေမယ့် မင်းလေးကတကယ်ပဲခင်ဖို့လည်းကောင်းသလိုချစ်ဖို့လည်းကောင်းပါတယ်ကိုကတတ်နိုင်သလောက်ပျော်ရွှင်မှုတွေဖမ်တီးပေးပါမယ် စိတ်ညစ်စရာတွေရှိရင်လည်း ကို့ကိုရင်ဖွင့်လို့ရပါတယ် အမြဲအဖော်မလုပ်ပေးနိုင်ပေမဲ့ လိုအပ်တဲ့အချိန်တိုင်းအဆင်သင့်ဖြစ်နေအောင်ကြိုးစားပေးပါ့မယ် မင်းလေးပျော်ရွင်နေတာပဲ ကိုမြင်ချင်တယ်
+        <div class="signature">မင်းရဲ့………..Dazzle “</div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Photos Content (10 Photos, 3 per row) -->
+    <div class="content-card" id="card-photos">
+      <div class="photo-grid">
+        <div class="photo-frame"><img src="1.jpg" alt="Photo 1"></div>
+        <div class="photo-frame"><img src="2.jpg" alt="Photo 2"></div>
+        <div class="photo-frame"><img src="3.jpg" alt="Photo 3"></div>
+        <div class="photo-frame"><img src="4.jpg" alt="Photo 4"></div>
+        <div class="photo-frame"><img src="5.jpg" alt="Photo 5"></div>
+        <div class="photo-frame"><img src="6.jpg" alt="Photo 6"></div>
+        <div class="photo-frame"><img src="7.jpg" alt="Photo 7"></div>
+        <div class="photo-frame"><img src="8.jpg" alt="Photo 8"></div>
+        <div class="photo-frame"><img src="9.jpg" alt="Photo 9"></div>
+        <div class="photo-frame"><img src="10.jpg" alt="Photo 10"></div>
+      </div>
+
+      <div class="bottom-skyblue-text">
+        ချစ်ပါတယ်လို့မင်းကိုမပြောရဲသေးဘူး
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showPasswordBox() {
+      const box = document.getElementById('password-box');
+      box.style.display = 'flex';
+      document.getElementById('password-input').focus();
+    }
+
+    function handleKeyPress(e) {
+      if (e.key === 'Enter') {
+        checkPassword();
+      }
+    }
+
+    function checkPassword() {
+      const input = document.getElementById('password-input').value.trim();
+      const errorMsg = document.getElementById('error-msg');
+
+      if (input === 'DAZZLE') {
+        errorMsg.style.display = 'none';
+        document.getElementById('screen-heart').style.display = 'none';
+        document.getElementById('screen-main').style.display = 'flex';
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    function openTab(tabName) {
+      document.getElementById('tab-letter').classList.remove('active');
+      document.getElementById('tab-photos').classList.remove('active');
+      document.getElementById('card-letter').classList.remove('active');
+      document.getElementById('card-photos').classList.remove('active');
+
+      document.getElementById('tab-' + tabName).classList.add('active');
+      document.getElementById('card-' + tabName).classList.add('active');
+    }
+  </script>
+</body>
+</html>
