@@ -324,18 +324,7 @@
 
     <!-- Tab 2: Photos Content (10 Photos, 3 per row) -->
     <div class="content-card" id="card-photos">
-      <div class="photo-grid">
-        <div class="photo-frame"><img src="1.jpg" alt="Photo 1"></div>
-        <div class="photo-frame"><img src="2.jpg" alt="Photo 2"></div>
-        <div class="photo-frame"><img src="3.jpg" alt="Photo 3"></div>
-        <div class="photo-frame"><img src="4.jpg" alt="Photo 4"></div>
-        <div class="photo-frame"><img src="5.jpg" alt="Photo 5"></div>
-        <div class="photo-frame"><img src="6.jpg" alt="Photo 6"></div>
-        <div class="photo-frame"><img src="7.jpg" alt="Photo 7"></div>
-        <div class="photo-frame"><img src="8.jpg" alt="Photo 8"></div>
-        <div class="photo-frame"><img src="9.jpg" alt="Photo 9"></div>
-        <div class="photo-frame"><img src="10.jpg" alt="Photo 10"></div>
-      </div>
+      <div class="photo-grid" id="photo-grid"></div>
 
       <div class="bottom-skyblue-text">
         ချစ်ပါတယ်လို့မင်းကိုမပြောရဲသေးဘူး
@@ -344,6 +333,49 @@
   </div>
 
   <script>
+    const photoBaseNames = [
+      'IMG_2734',
+      'IMG_2733',
+      'IMG_2732',
+      'IMG_2731',
+      'IMG_2730',
+      'IMG_2729',
+      'IMG_2728',
+      'IMG_2727',
+      'IMG_2726',
+      'IMG_2725'
+    ];
+    const extensions = ['.jpeg', '.jpg', '.png', '.webp', '.JPEG', '.JPG', '.PNG'];
+
+    function loadOriginalPhotos() {
+      const grid = document.getElementById('photo-grid');
+      grid.innerHTML = '';
+
+      photoBaseNames.forEach((baseName, idx) => {
+        const frame = document.createElement('div');
+        frame.className = 'photo-frame';
+
+        const img = document.createElement('img');
+        img.alt = 'Photo ' + (idx + 1);
+        let extIndex = 0;
+
+        img.src = baseName + extensions[extIndex];
+        img.onerror = function () {
+          extIndex++;
+          if (extIndex < extensions.length) {
+            this.src = baseName + extensions[extIndex];
+          } else {
+            this.style.display = 'none';
+          }
+        };
+
+        frame.appendChild(img);
+        grid.appendChild(frame);
+      });
+    }
+
+    loadOriginalPhotos();
+
     function showPasswordBox() {
       const box = document.getElementById('password-box');
       box.style.display = 'flex';
